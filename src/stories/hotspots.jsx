@@ -531,7 +531,7 @@ const buildCMSHTML = (props) => {
 </style>
 
 <div class="hotspots-module-outer" style="background-color:${props.modulebackgroundcolor}">
-<div class="hotspots-module">
+<div id="${props.id}" class="hotspots-module">
 
   ${props.lozengetitle &&
   `<div class="hot-spots-hub-area-header">
@@ -917,7 +917,7 @@ const buildCMSHTML = (props) => {
 };
 
 export const Hotspots = (props) => {
-  const { image, mobileImage, imageAlt, previewMode, modulebackgroundcolor, lozengetitle, lozengebackgroundcolor, lozengetextcolor } = props;
+  const { id, image, mobileImage, imageAlt, previewMode, modulebackgroundcolor, lozengetitle, lozengebackgroundcolor, lozengetextcolor } = props;
 
   const desktopHotspots = getHotspots(props.hotspots);
 
@@ -1363,6 +1363,7 @@ export const Hotspots = (props) => {
         }
       <div
         className="storybook-hotspots-module"
+        id={id}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             closeCard();
@@ -1493,6 +1494,8 @@ export const Hotspots = (props) => {
 
 Hotspots.propTypes = {
   modulebackgroundcolor: PropTypes.string,
+
+  id: PropTypes.string,
 
   lozengetitle: PropTypes.string,
 
