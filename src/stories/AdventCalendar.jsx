@@ -1,157 +1,197 @@
 import React, { useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 
+const DEFAULT_TERMS_LINK_TEXT = "Ts & Cs Apply";
+const DEFAULT_TERMS_LINK = "#";
+
 const DEFAULT_OFFERS = [
   {
-    title: '[https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png](https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png",
     discount: "25% off",
     description: "Selected Gabby's Dollhouse toys",
     code: "GABBY25",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg)',
-    link: "[https://www.thetoyshop.com/c/daily-deals](https://www.thetoyshop.com/c/daily-deals)",
+    image: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-1-GOLD.jpg",
+    link: "https://www.thetoyshop.com/c/daily-deals",
     linkText: "Shop Now",
-    terms: 'Offer ends 5th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/daily-deals#terms](https://www.thetoyshop.com/c/daily-deals#terms)" target="_blank">Terms and conditions apply</a>',
-    inactive: true
+    terms: "Offer ends 5th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK,
+    inactive: true,
+    inactiveText: "Sorry all of todays gifts are sold out"
   },
   {
-    title: '[https://www.thetoyshop.com/medias/LOGO.png](https://www.thetoyshop.com/medias/LOGO.png)',
+    title: "https://www.thetoyshop.com/medias/LOGO.png",
     discount: "Free Toothless soft toy",
     description: "When you spend £40 or more via home delivery",
     code: "FREEGIFT",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/door-2-edit-V2.jpg](https://www.thetoyshop.com/medias/door-2-edit-V2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/door-2-edit-V2.jpg](https://www.thetoyshop.com/medias/door-2-edit-V2.jpg)',
+    image: "https://www.thetoyshop.com/medias/door-2-edit-V2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/door-2-edit-V2.jpg",
     worth: "Worth £11",
-    link: "[https://www.thetoyshop.com/c/all-categories](https://www.thetoyshop.com/c/all-categories)",
+    link: "https://www.thetoyshop.com/c/all-categories",
     linkText: "Shop Now",
-    terms: 'Styles vary. While stocks last. Offer ends 6th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/all-categories#terms](https://www.thetoyshop.com/c/all-categories#terms)" target="_blank">Terms and conditions apply</a>',
-    xavailable: "x200 available",
+    terms: "Styles vary. While stocks last. Offer ends 6th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK,
+    xavailable: "x200 available"
   },
   {
-    title: '[https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png](https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png",
     discount: "Win a Jurassic World bundle",
     description: "x3 to be won",
     code: "",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg](https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg](https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg)',
-    link: "[https://www.thetoyshop.com/jurassic-bundle-prize-draw](https://www.thetoyshop.com/jurassic-bundle-prize-draw)",
+    image: "https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/Jurassic-Bundle-edit-V2.jpg",
+    link: "https://www.thetoyshop.com/jurassic-bundle-prize-draw",
     linkText: "Enter Now",
-    terms: 'Draw closes 7th December 2025 <a href="[https://www.thetoyshop.com/jurassic-bundle-terms](https://www.thetoyshop.com/jurassic-bundle-terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Draw closes 7th December 2025",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png](https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png",
     discount: "Win a Wicked beauty bundle",
     description: "x3 to be won",
     code: "",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg](https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg](https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg)',
-    link: "[https://www.thetoyshop.com/wicked-bundle-prize-draw](https://www.thetoyshop.com/wicked-bundle-prize-draw)",
+    image: "https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/Wicked-Bundle-2-edit.jpg",
+    link: "https://www.thetoyshop.com/wicked-bundle-prize-draw",
     linkText: "Enter Now",
-    terms: 'Closes 8th December 2025 at 9am <a href="[https://www.thetoyshop.com/wicked-bundle-terms](https://www.thetoyshop.com/wicked-bundle-terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Closes 8th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png](https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png",
     discount: "20% off",
     description: "Selected Wicked dolls",
     code: "WICKED20",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg)',
-    link: "[https://www.thetoyshop.com/c/daily-deals](https://www.thetoyshop.com/c/daily-deals)",
+    image: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-5-GOLD.jpg",
+    link: "https://www.thetoyshop.com/c/daily-deals",
     linkText: "Shop Now",
-    terms: 'Offer ends 9th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/all-categories#terms](https://www.thetoyshop.com/c/all-categories#terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Offer ends 9th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png](https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png",
     discount: "20% off",
     description: "Selected How to Train Your Dragon action figures",
     code: "DRAGON20",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg)',
-    link: "[https://www.thetoyshop.com/c/daily-deals](https://www.thetoyshop.com/c/daily-deals)",
+    image: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-6-GOLD.jpg",
+    link: "https://www.thetoyshop.com/c/daily-deals",
     linkText: "Shop Now",
-    terms: 'Offer ends 10th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/daily-deals#terms](https://www.thetoyshop.com/c/daily-deals#terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Offer ends 10th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png](https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png",
     discount: "Free Jurassic World soft toy",
     description: "When you spend £40 or more via home delivery",
     code: "FREEGIFT",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/door-7-edit-v2.jpg](https://www.thetoyshop.com/medias/door-7-edit-v2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/door-7-edit-v2.jpg](https://www.thetoyshop.com/medias/door-7-edit-v2.jpg)',
+    image: "https://www.thetoyshop.com/medias/door-7-edit-v2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/door-7-edit-v2.jpg",
     worth: "Worth £7.99",
-    link: "[https://www.thetoyshop.com/c/all-categories](https://www.thetoyshop.com/c/all-categories)",
+    link: "https://www.thetoyshop.com/c/all-categories",
     linkText: "Shop Now",
-    terms: 'While stocks last. Styles vary. Offer ends 11th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/all-categories#terms](https://www.thetoyshop.com/c/all-categories#terms)" target="_blank">Terms and conditions apply</a>',
-    xavailable: "x200 available",
+    terms: "While stocks last. Styles vary. Offer ends 11th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK,
+    xavailable: "x200 available"
   },
   {
-    title: '[https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png](https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png",
     discount: "Free Wicked bag clip",
     description: "When you spend £40 or more via home delivery",
     code: "FREEGIFT",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/door-8-edit-v2.jpg](https://www.thetoyshop.com/medias/door-8-edit-v2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/door-8-edit-v2.jpg](https://www.thetoyshop.com/medias/door-8-edit-v2.jpg)',
+    image: "https://www.thetoyshop.com/medias/door-8-edit-v2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/door-8-edit-v2.jpg",
     worth: "Worth £4.99",
-    link: "[https://www.thetoyshop.com/c/all-categories](https://www.thetoyshop.com/c/all-categories)",
+    link: "https://www.thetoyshop.com/c/all-categories",
     linkText: "Shop Now",
-    terms: 'While stocks last. Styles vary. Offer ends 12th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/all-categories#terms](https://www.thetoyshop.com/c/all-categories#terms)" target="_blank">Terms and conditions apply</a>',
-    xavailable: "x200 available",
+    terms: "While stocks last. Styles vary. Offer ends 12th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK,
+    xavailable: "x200 available"
   },
   {
-    title: '[https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png](https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/JW-LOGO-50px-high.png",
     discount: "20% off",
     description: "Selected Jurassic World toys",
     code: "DINO20",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg)',
-    link: "[https://www.thetoyshop.com/c/daily-deals](https://www.thetoyshop.com/c/daily-deals)",
+    image: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-9-GOLD.jpg",
+    link: "https://www.thetoyshop.com/c/daily-deals",
     linkText: "Shop Now",
-    terms: 'Offer ends 13th December 2025 at 9am <a href="[https://www.thetoyshop.com/c/daily-deals#terms](https://www.thetoyshop.com/c/daily-deals#terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Offer ends 13th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png](https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/GBD-Logo-50px-high.png",
     discount: "Win a Gabby's Dollhouse bundle",
     description: "x3 to be won",
     code: "",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/door-10-edit-v2.jpg](https://www.thetoyshop.com/medias/door-10-edit-v2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/door-10-edit-v2.jpg](https://www.thetoyshop.com/medias/door-10-edit-v2.jpg)',
-    link: "[https://www.thetoyshop.com/gabbys-dollhouse-bundle-prize-draw](https://www.thetoyshop.com/gabbys-dollhouse-bundle-prize-draw)",
+    image: "https://www.thetoyshop.com/medias/door-10-edit-v2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/door-10-edit-v2.jpg",
+    link: "https://www.thetoyshop.com/gabbys-dollhouse-bundle-prize-draw",
     linkText: "Enter Now",
-    terms: 'Draw closes 14th December 2025 at 9am <a href="[https://www.thetoyshop.com/gabbys-dollhouse-bundle-terms](https://www.thetoyshop.com/gabbys-dollhouse-bundle-terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Draw closes 14th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png](https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/DRAGON-logo-50px-high.png",
     discount: "Win a How to Train Your Dragon bundle",
     description: "x3 to be won",
     code: "",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg](https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg](https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg)',
-    link: "[https://www.thetoyshop.com/httyd-bundle-prize-draw](https://www.thetoyshop.com/httyd-bundle-prize-draw)",
+    image: "https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/Dragon-big-bundle-edit-V2.jpg",
+    link: "https://www.thetoyshop.com/httyd-bundle-prize-draw",
     linkText: "Enter Now",
-    terms: 'Closes 15th December 2025 at 9am <a href="[https://www.thetoyshop.com/httyd-bundle-terms](https://www.thetoyshop.com/httyd-bundle-terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Closes 15th December 2025 at 9am",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   },
   {
-    title: '[https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png](https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png)',
+    title: "https://www.thetoyshop.com/medias/WICKED-2-LOGO-50px-high.png",
     discount: "Win a magical weekend in France",
     description: "",
     code: "",
     color: "#AE1F23",
-    image: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg)',
-    mainImage: '[https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg](https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg)',
-    link: "[https://www.thetoyshop.com/wicked-france-prize-draw](https://www.thetoyshop.com/wicked-france-prize-draw)",
+    image: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg",
+    mainImage: "https://www.thetoyshop.com/medias/TE-Advent-Inside-Grid-Doors-12-GOLD.jpg",
+    link: "https://www.thetoyshop.com/wicked-france-prize-draw",
     linkText: "Enter Now",
-    terms: 'Closes 31st December 2025 at 11:59pm <a href="[https://www.thetoyshop.com/wicked-france-prize-draw-terms](https://www.thetoyshop.com/wicked-france-prize-draw-terms)" target="_blank">Terms and conditions apply</a>',
+    terms: "Closes 31st December 2025 at 11:59pm",
+    showTermsLink: true,
+    termsLinkText: DEFAULT_TERMS_LINK_TEXT,
+    termsLink: DEFAULT_TERMS_LINK
   }
 ];
 
@@ -604,6 +644,12 @@ footer {
 .offer-title img {
   margin: 0 auto;
   width: 100%;
+}
+
+.offer-terms-link {
+  display: inline-block;
+  margin-top: 8px;
+  cursor: pointer;
 }
 
 .offer-discount-box {
@@ -1067,7 +1113,6 @@ function isDoorPast(
   return new Date() >= nextDoorDate;
 }
 
-
 function buildCMSHTML(props) {
   var offers = props.offers || DEFAULT_OFFERS;
   var startDate = props.startDate || "2025-12-04";
@@ -1093,11 +1138,11 @@ function buildCMSHTML(props) {
 
   var comingSoonBackgroundColor =
     props.comingSoonBackgroundColor || "#B6985A";
-    var hex = highlightColor.replace("#", "");
-    var highlightRgb =
-      parseInt(hex.substring(0, 2), 16) + ", " +
-      parseInt(hex.substring(2, 4), 16) + ", " +
-      parseInt(hex.substring(4, 6), 16);
+  var hex = highlightColor.replace("#", "");
+  var highlightRgb =
+    parseInt(hex.substring(0, 2), 16) + ", " +
+    parseInt(hex.substring(2, 4), 16) + ", " +
+    parseInt(hex.substring(4, 6), 16);
 
   var comingSoonHex = comingSoonBackgroundColor.replace("#", "");
 
@@ -1128,9 +1173,9 @@ function buildCMSHTML(props) {
       props.comingSoonTextColor || "#fff"
     )
     .replace(
-    "COMING_SOON_BACKGROUND_COLOR",
-    comingSoonBackgroundRgb
-  );
+      "COMING_SOON_BACKGROUND_COLOR",
+      comingSoonBackgroundRgb
+    );
 
   if (startDate instanceof Date) {
     exportStartDate =
@@ -1182,7 +1227,7 @@ function buildCMSHTML(props) {
 
   var modalStyle = getBackgroundStyle(
     props.modalBackgroundImage,
-    props.modalBackgroundColor,
+    props.modalBackgroundColor
   );
 
   var modalBoxesStyle = getBackgroundStyle(
@@ -1190,14 +1235,14 @@ function buildCMSHTML(props) {
   );
 
   var modalBoxesTextColor =
-  "color:" + (props.modalBoxesTextColor || "#fff") + ";";
+    "color:" + (props.modalBoxesTextColor || "#fff") + ";";
 
   var headerHTML = "";
 
   if (props.headerImage) {
     headerHTML =
       '<div class="header-image">' +
-      '<picture>' +
+      "<picture>" +
       (props.headerImageMobile
         ? '<source media="(max-width: 768px)" srcset="' +
           escapeAttribute(props.headerImageMobile) +
@@ -1333,130 +1378,129 @@ function buildCMSHTML(props) {
   }
 
   var doorHTML = offers
-  .map(function (offer) {
-    var available = isAvailableAtBuildTime(
-      offer.availabilityDay
-    );
-
-    var today = isTodayAtBuildTime(
-      offer.availabilityDay
-    );
-
-    var past = false;
-
-    if (available && offer.availabilityDay < offers.length) {
-      var nextDoorDate = getDoorDate(
-        offer.availabilityDay + 1
+    .map(function (offer) {
+      var available = isAvailableAtBuildTime(
+        offer.availabilityDay
       );
 
-      if (nextDoorDate && new Date() >= nextDoorDate) {
-        past = true;
+      var today = isTodayAtBuildTime(
+        offer.availabilityDay
+      );
+
+      var past = false;
+
+      if (available && offer.availabilityDay < offers.length) {
+        var nextDoorDate = getDoorDate(
+          offer.availabilityDay + 1
+        );
+
+        if (nextDoorDate && new Date() >= nextDoorDate) {
+          past = true;
+        }
       }
-    }
 
-    var doorClass = "calendar-door";
+      var doorClass = "calendar-door";
 
-    if (available) {
-      doorClass += " available";
-    } else {
-      doorClass += " locked";
-    }
+      if (available) {
+        doorClass += " available";
+      } else {
+        doorClass += " locked";
+      }
 
-    var doorStyle = "";
+      var doorStyle = "";
 
-    if (!available && doorLockedImage) {
-      doorStyle +=
-        "background-image:url('" +
-        escapeAttribute(doorLockedImage) +
-        "');";
-    }
+      if (!available && doorLockedImage) {
+        doorStyle +=
+          "background-image:url('" +
+          escapeAttribute(doorLockedImage) +
+          "');";
+      }
 
-    if (today) {
-      doorClass += " today";
-    }
+      if (today) {
+        doorClass += " today";
+      }
 
-    if (past) {
-      doorClass += " past";
-    }
+      if (past) {
+        doorClass += " past";
+      }
 
-    var contentHTML =
-      '<div class="door-content">';
+      var contentHTML =
+        '<div class="door-content">';
 
-    if (!available) {
-      contentHTML +=
-        '<div class="door-number">' +
-        offer.dayNumber +
-        "</div>";
-    }
+      if (!available) {
+        contentHTML +=
+          '<div class="door-number">' +
+          offer.dayNumber +
+          "</div>";
+      }
 
-    if (available) {
-      contentHTML +=
-        '<div class="door-opened">' +
+      if (available) {
+        contentHTML +=
+          '<div class="door-opened">' +
 
-        '<div class="door-image">' +
+          '<div class="door-image">' +
 
-        getDoorImage(
-          offer.mainImage || offer.modalImage
-        ) +
+          getDoorImage(
+            offer.mainImage || offer.modalImage
+          ) +
 
-        (offer.worth
-          ? '<div class="worth">' +
-            offer.worth +
-            "</div>"
-          : "") +
+          (offer.worth
+            ? '<div class="worth">' +
+              offer.worth +
+              "</div>"
+            : "") +
 
-        "</div>" +
+          "</div>" +
 
-        '<div class="door-title">' +
+          '<div class="door-title">' +
 
-        (offer.title
-          ? getDoorImage(offer.title)
-          : "") +
+          (offer.title
+            ? getDoorImage(offer.title)
+            : "") +
 
-        "</div>" +
+          "</div>" +
 
-        '<div class="door-discount">' +
-        (offer.discount || "") +
-        "</div>" +
+          '<div class="door-discount">' +
+          (offer.discount || "") +
+          "</div>" +
 
-        "</div>";
-    } else {
-      contentHTML +=
-        '<div class="door-locked">' +
-        '<div class="coming-soon">Open from ' +
-        getDoorOpeningTime() +
-        ' on ' +
-        getDoorAvailableDate(
-          offer.availabilityDay
-        ) +
-        "</div>" +
-        "</div>";
-    }
+          "</div>";
+      } else {
+        contentHTML +=
+          '<div class="door-locked">' +
+          '<div class="coming-soon">Open from ' +
+          getDoorOpeningTime() +
+          " on " +
+          getDoorAvailableDate(
+            offer.availabilityDay
+          ) +
+          "</div>" +
+          "</div>";
+      }
 
-    contentHTML += "</div>";
+      contentHTML += "</div>";
 
-    return (
-      '<div class="' +
-      doorClass +
-      '" ' +
-      'style="' +
-        doorStyle +
+      return (
+        '<div class="' +
+        doorClass +
         '" ' +
-      'data-day="' +
-      escapeAttribute(offer.day) +
-      '" ' +
-      'data-element-type="universal-advent-calendar" ' +
-      'data-promotion-index="' +
-      escapeAttribute(
-        offer.dayNumber
-      ) +
-      
-      '">' +
-      contentHTML +
-      "</div>"
-    );
-  })
-  .join("");
+        'style="' +
+          doorStyle +
+          '" ' +
+        'data-day="' +
+        escapeAttribute(offer.day) +
+        '" ' +
+        'data-element-type="universal-advent-calendar" ' +
+        'data-promotion-index="' +
+        escapeAttribute(
+          offer.dayNumber
+        ) +
+        '">' +
+        contentHTML +
+        "</div>"
+      );
+    })
+    .join("");
 
   var js = `
     var adventOffers = ${safeOffers};
@@ -1516,7 +1560,7 @@ function buildCMSHTML(props) {
       return new Date() >= nextDoorDate;
     }
 
-        function refreshAdventDoors() {
+    function refreshAdventDoors() {
       var doors = document.querySelectorAll(
         '.advent-wrapper .calendar-door'
       );
@@ -1581,7 +1625,6 @@ function buildCMSHTML(props) {
           ) {
             continue;
           }
-
 
           var opened = door.querySelector(
             '.door-opened'
@@ -1717,6 +1760,7 @@ function buildCMSHTML(props) {
       var code = document.getElementById('offer-code');
       var action = document.getElementById('offer-action');
       var terms = document.getElementById('offer-terms');
+      var termsLink = document.getElementById('offer-terms-link');
       var inactive = document.getElementById('offer-inactive');
       var codeBox = document.getElementById('offer-code-box');
       var xAvailable = document.getElementById('offer-xavailable');
@@ -1759,9 +1803,28 @@ function buildCMSHTML(props) {
         terms.innerHTML = offer.terms || '';
       }
 
+      if (termsLink) {
+        var shouldShowTermsLink = offer.showTermsLink !== false;
+        var resolvedTermsLink = offer.termsLink || '${escapeScript(DEFAULT_TERMS_LINK)}';
+        var resolvedTermsLinkText = offer.termsLinkText || '${escapeScript(DEFAULT_TERMS_LINK_TEXT)}';
+
+        if (shouldShowTermsLink && resolvedTermsLink && resolvedTermsLinkText) {
+          termsLink.href = resolvedTermsLink;
+          termsLink.textContent = resolvedTermsLinkText;
+          termsLink.style.display = '';
+        } else {
+          termsLink.removeAttribute('href');
+          termsLink.textContent = '';
+          termsLink.style.display = 'none';
+        }
+      }
+
       if (inactive) {
         inactive.innerHTML =
-          "Sorry all today's gifts have been claimed";
+          offer.inactiveText && offer.inactiveText.trim()
+            ? offer.inactiveText
+            : "Sorry, all of today's gifts have sold out.";
+
         inactive.style.display = offer.inactive ? '' : 'none';
       }
 
@@ -1940,7 +2003,6 @@ function buildCMSHTML(props) {
             'color:#072442;font-size:12px;margin-bottom:-18px;font-family:Nunito Bold;';
 
           info.textContent = 'click to copy code';
-
         }
       } else {
         var copyInfo = document.querySelectorAll('.copyinfo');
@@ -2026,7 +2088,7 @@ function buildCMSHTML(props) {
         <div class="main-terms" style="color:${escapeAttribute(props.mainTermsColor || "")}">
           ${escapeScript(
             props.mainTermsLink && props.mainTermsLink.trim() !== ""
-              ? '<a href="' + props.mainTermsLink + '" target="_blank" style="color:' + props.mainTermsColor + '">' + props.mainTerms + '</a>'
+              ? '<a href="' + props.mainTermsLink + '" target="_blank" style="color:' + props.mainTermsColor + '">' + props.mainTerms + "</a>"
               : props.mainTerms
           )}
         </div>
@@ -2047,108 +2109,117 @@ function buildCMSHTML(props) {
     </div>
 
     <div
-  id="offer-modal"
-  class="advent-modal"
->
-  <div
-    class="advent-modal-content"
-    style="${modalStyle} color:${modalTextColor}; border-color:${modalBorderColor}"
-  >
-    <button
-      type="button"
-      id="modal-close"
-      class="modal-close"
-      aria-label="Close"
+      id="offer-modal"
+      class="advent-modal"
     >
-      &times;
-    </button>
-
-    <div
-        id="offer-inactive"
-        class="inactive-offer"
-        style="display:none"
-      ></div>
-
-    <div class="modal-body">
-
       <div
-        id="offer-image"
-        class="offer-image"
-      ></div>
-
-      <h2
-        id="offer-day-number"
-        class="offer-day"
-        style="color:${modalTextColor}; border-color:${modalBorderColor}"
-      ></h2>
-
-      <h3
-        id="offer-title"
-        class="offer-title"
-      ></h3>
-
-      <div class="offer-discount-box" style="${modalBoxesStyle}">
-
-        <div
-          id="offer-discount"
-          class="offer-discount"
-          style="${modalBoxesTextColor}"
-        ></div>
-
-        <div id="offer-description"
-          style="${modalBoxesTextColor}"
-        ></div>
-
-        <div
-          id="offer-xavailable"
-          class="xavailable hide"
-        ></div>
-
-      </div>
-
-      <div
-        id="offer-code-box"
-        class="offer-code-box"
-        style="${modalBoxesStyle}"
+        class="advent-modal-content"
+        style="${modalStyle} color:${modalTextColor}; border-color:${modalBorderColor}"
       >
-        <p
-          style="${modalBoxesTextColor}"
+        <button
+          type="button"
+          id="modal-close"
+          class="modal-close"
+          aria-label="Close"
         >
-          Use code at checkout:
-        </p>
+          &times;
+        </button>
 
         <div
-          id="offer-code"
-          class="offer-code"
-          style="${modalBoxesTextColor}"
+          id="offer-inactive"
+          class="inactive-offer"
+          style="display:none"
         ></div>
 
-        <div class="offer-code-copy">
-          Code copied
+        <div class="modal-body">
+
+          <div
+            id="offer-image"
+            class="offer-image"
+          ></div>
+
+          <h2
+            id="offer-day-number"
+            class="offer-day"
+            style="color:${modalTextColor}; border-color:${modalBorderColor}"
+          ></h2>
+
+          <h3
+            id="offer-title"
+            class="offer-title"
+          ></h3>
+
+          <div class="offer-discount-box" style="${modalBoxesStyle}">
+
+            <div
+              id="offer-discount"
+              class="offer-discount"
+              style="${modalBoxesTextColor}"
+            ></div>
+
+            <div id="offer-description"
+              style="${modalBoxesTextColor}"
+            ></div>
+
+            <div
+              id="offer-xavailable"
+              class="xavailable hide"
+            ></div>
+
+          </div>
+
+          <div
+            id="offer-code-box"
+            class="offer-code-box"
+            style="${modalBoxesStyle}"
+          >
+            <p
+              style="${modalBoxesTextColor}"
+            >
+              Use code at checkout:
+            </p>
+
+            <div
+              id="offer-code"
+              class="offer-code"
+              style="${modalBoxesTextColor}"
+            ></div>
+
+            <div class="offer-code-copy">
+              Code copied
+            </div>
+          </div>
+
+          <div class="modal-actions">
+
+            <a
+              id="offer-action"
+              class="hero-button"
+              style="background-color:${ctaBackgroundColor};color:${ctaColor}"
+              href="#"
+            >
+              Shop Now
+            </a>
+
+          </div>
+
+          <p
+            id="offer-terms"
+            class="offer-terms"
+          ></p>
+
+          <a
+            id="offer-terms-link"
+            class="offer-terms-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display:none"
+          ></a>
+
         </div>
       </div>
-
-      <div class="modal-actions">
-
-        <a
-          id="offer-action"
-          class="hero-button"
-          style="background-color:${ctaBackgroundColor};color:${ctaColor}"
-          href="#"
-        >
-          Shop Now
-        </a>
-
-      </div>
-
-      <p
-        id="offer-terms"
-        class="offer-terms"
-      ></p>
-
     </div>
-  </div>
-</div>
 
     <script>${js}</script>
   `;
@@ -2186,8 +2257,12 @@ function buildOffersFromProps(props) {
       link: source.link,
       linkText: source.linkText,
       terms: source.terms,
+      showTermsLink: source.showTermsLink !== false,
+      termsLinkText: source.termsLinkText || DEFAULT_TERMS_LINK_TEXT,
+      termsLink: source.termsLink || DEFAULT_TERMS_LINK,
       xavailable: source.xavailable,
-      inactive: source.inactive
+      inactive: source.inactive,
+      inactiveText: source.inactiveText
     };
   });
 }
@@ -2272,112 +2347,47 @@ function getDoorOpeningLabel(
 }
 
 export function AdventCalendar(props) {
-
   var offers = useMemo(
     function() {
-      return buildOffersFromProps(
-        props
-      );
+      return buildOffersFromProps(props);
     },
     [props]
   );
 
   var cmsHTML = useMemo(
     function() {
-
       return buildCMSHTML({
-
-        heading:
-          props.heading,
-
-        headingColor:
-          props.headingColor,
-
-        instructions:
-          props.instructions,
-
-        instructionsColor:
-          props.instructionsColor,
-
-        headerImage:
-          props.headerImage,
-
-        headerImageMobile:
-          props.headerImageMobile,
-
-        backgroundImage:
-          props.backgroundImage,
-
-        backgroundImageMobile:
-          props.backgroundImageMobile,
-
-        footerImage:
-          props.footerImage,
-
-        footerImageMobile:
-          props.footerImageMobile,
-
-        backgroundColor:
-          props.backgroundColor,
-
-        doorLockedImage:
-          props.doorlockedimage,
-
-        highlightColor:
-          props.highlightColor,
-
-        comingSoonTextColor:
-          props.comingSoonTextColor,
-
-        comingSoonBackgroundColor:
-          props.comingSoonBackgroundColor,
-
-        modalBackgroundImage:
-          props.modalBackgroundImage,
-
-        modalBackgroundColor:
-          props.modalBackgroundColor,
-
-        modalTextColor:
-          props.modalTextColor,
-
-        modalBorderColor:
-          props.modalBorderColor,
-
-        modalBoxesBackgroundColor:
-          props.modalBoxesBackgroundColor,
-
-        modalBoxesTextColor:
-          props.modalBoxesTextColor,
-
-        ctaColor:
-          props.ctaColor,
-
-        ctaBackgroundColor: 
-          props.ctaBackgroundColor,
-
-        mainTerms:
-          props.mainTerms,
-
-        mainTermsLink:
-          props.mainTermsLink,
-
-        mainTermsColor:
-          props.mainTermsColor,
-
-        startDate:
-          props.startDate,
-
-        openingTime:
-          props.openingTime,
-
-        allDoorsAvailable:
-          props.allDoorsAvailable,
-
-        offers:
-          offers
+        heading: props.heading,
+        headingColor: props.headingColor,
+        instructions: props.instructions,
+        instructionsColor: props.instructionsColor,
+        headerImage: props.headerImage,
+        headerImageMobile: props.headerImageMobile,
+        backgroundImage: props.backgroundImage,
+        backgroundImageMobile: props.backgroundImageMobile,
+        footerImage: props.footerImage,
+        footerImageMobile: props.footerImageMobile,
+        backgroundColor: props.backgroundColor,
+        doorLockedImage: props.doorlockedimage,
+        highlightColor: props.highlightColor,
+        comingSoonTextColor: props.comingSoonTextColor,
+        comingSoonBackgroundColor: props.comingSoonBackgroundColor,
+        modalBackgroundImage: props.modalBackgroundImage,
+        modalBackgroundColor: props.modalBackgroundColor,
+        modalTextColor: props.modalTextColor,
+        modalBorderColor: props.modalBorderColor,
+        modalBoxesBackgroundColor: props.modalBoxesBackgroundColor,
+        modalBoxesTextColor: props.modalBoxesTextColor,
+        ctaColor: props.ctaColor,
+        ctaBackgroundColor: props.ctaBackgroundColor,
+        mainTerms: props.mainTerms,
+        mainTermsLink: props.mainTermsLink,
+        mainTermsColor: props.mainTermsColor,
+        startDate: props.startDate,
+        openingTime: props.openingTime,
+        allDoorsAvailable: props.allDoorsAvailable,
+        offers: offers
       });
-
     },
     [
       props.heading,
@@ -2413,93 +2423,71 @@ export function AdventCalendar(props) {
     ]
   );
 
-  var [selectedDoor, setSelectedDoor] =
-    useState(null);
+  var [selectedDoor, setSelectedDoor] = useState(null);
+  var [showModal, setShowModal] = useState(false);
+  var previewRef = useRef(null);
 
-  var [showModal, setShowModal] =
-    useState(false);
+  var openDoor = function(day, availabilityDay) {
+    if (
+      !isDoorAvailable(
+        props.startDate,
+        availabilityDay,
+        props.openingTime,
+        props.allDoorsAvailable
+      )
+    ) {
+      return;
+    }
 
-  var previewRef =
-    useRef(null);
+    if (
+      isDoorPast(
+        props.startDate,
+        availabilityDay,
+        props.openingTime,
+        props.allDoorsAvailable,
+        offers.length
+      )
+    ) {
+      return;
+    }
 
-  var openDoor =
-    function(day, availabilityDay) {
-      if (
-        !isDoorAvailable(
-          props.startDate,
-          availabilityDay,
-          props.openingTime,
-          props.allDoorsAvailable
-        )
-      ) {
-        return;
-      }
-
-      if (
-        isDoorPast(
-          props.startDate,
-          availabilityDay,
-          props.openingTime,
-          props.allDoorsAvailable,
-          offers.length
-        )
-      ) {
-        return;
-      }
-
-      setSelectedDoor(day);
-      setShowModal(true);
+    setSelectedDoor(day);
+    setShowModal(true);
   };
 
   var selectedOffer =
-    offers.find(
-      function(offer) {
-        return (
-          offer.day ===
-          selectedDoor
-        );
-      }
-    ) || null;
+    offers.find(function(offer) {
+      return offer.day === selectedDoor;
+    }) || null;
 
-  var previewDate =
-    getPreviewDate(
-      props.startDate
+  var previewDate = getPreviewDate(props.startDate);
+
+  var openedDoors = offers.filter(function(offer) {
+    return isDoorAvailable(
+      props.startDate,
+      offer.availabilityDay,
+      props.openingTime,
+      props.allDoorsAvailable
     );
+  }).length;
 
-  var openedDoors =
-    offers.filter(
-      function(offer) {
-        return isDoorAvailable(
-          props.startDate,
-          offer.availabilityDay,
-          props.openingTime,
-          props.allDoorsAvailable
-        );
-      }
-    ).length;
-
-  var progressPercentage =
-    Math.min(
-      (openedDoors / offers.length) * 100,
-      100
-    );
+  var progressPercentage = Math.min(
+    (openedDoors / offers.length) * 100,
+    100
+  );
 
   var wrapperStyle = {};
 
   if (props.backgroundColor) {
-    wrapperStyle.backgroundColor =
-      props.backgroundColor;
+    wrapperStyle.backgroundColor = props.backgroundColor;
   }
 
   var modalStyle = {};
-
   var modalBoxesStyle = {};
-
   var ctaStyle = {};
 
   if (props.modalBackgroundColor) {
-    modalStyle.backgroundColor =
-      props.modalBackgroundColor;
+    modalStyle.backgroundColor = props.modalBackgroundColor;
   }
 
   if (props.modalBorderColor) {
@@ -2511,8 +2499,7 @@ export function AdventCalendar(props) {
   }
 
   if (props.modalBoxesBackgroundColor) {
-    modalBoxesStyle.backgroundColor =
-      props.modalBoxesBackgroundColor;
+    modalBoxesStyle.backgroundColor = props.modalBoxesBackgroundColor;
   }
 
   if (props.modalBoxesTextColor) {
@@ -2579,9 +2566,14 @@ export function AdventCalendar(props) {
       comingSoonBackgroundRgb
     );
 
+  var shouldShowTermsLink = selectedOffer?.showTermsLink !== false;
+  var activeTermsLinkText =
+    selectedOffer?.termsLinkText || DEFAULT_TERMS_LINK_TEXT;
+  var activeTermsLink =
+    selectedOffer?.termsLink || DEFAULT_TERMS_LINK;
+
   return (
     <div>
-
       <style
         dangerouslySetInnerHTML={{
           __html: generatedAdventCSS
@@ -2593,19 +2585,12 @@ export function AdventCalendar(props) {
         ref={previewRef}
         style={wrapperStyle}
       >
-
         <div className="advent-container">
-
           <div className="hero">
-
             <div className="hero-icons">
-
               {props.headerImage ? (
-
                 <div className="header-image">
-
                   <picture>
-
                     {props.headerImageMobile && (
                       <source
                         media="(max-width: 768px)"
@@ -2617,37 +2602,28 @@ export function AdventCalendar(props) {
                       src={props.headerImage}
                       alt=""
                     />
-
                   </picture>
-
                 </div>
-
               ) : (
-
                 <>
                   {props.heading && (
                     <div className="heading-area">
-
-                      <h1 className="hero-title" style={{color: props.headingColor}}>
+                      <h1 className="hero-title" style={{ color: props.headingColor }}>
                         {props.heading}
                       </h1>
-
                     </div>
                   )}
 
                   {props.instructions && (
-                    <div className="hero-instructions" style={{color: props.instructionsColor}}>
+                    <div className="hero-instructions" style={{ color: props.instructionsColor }}>
                       {props.instructions}
                     </div>
                   )}
                 </>
-
               )}
 
               <div className="progress-section">
-
                 <div className="hero-info">
-
                   <span>
                     December{" "}
                     {previewDate.getDate()},
@@ -2658,7 +2634,6 @@ export function AdventCalendar(props) {
                     {openedDoors}/{offers.length}
                     doors opened
                   </span>
-
                 </div>
 
                 <div
@@ -2673,7 +2648,6 @@ export function AdventCalendar(props) {
                 </div>
 
                 <div className="progress-bar">
-
                   <div
                     className="progress-fill"
                     style={{
@@ -2682,154 +2656,134 @@ export function AdventCalendar(props) {
                         "%"
                     }}
                   />
-
                 </div>
-
               </div>
-
             </div>
 
             <div className="calendar-grid">
+              {offers.map(function(offer) {
+                var available = isDoorAvailable(
+                  props.startDate,
+                  offer.dayNumber,
+                  props.openingTime,
+                  props.allDoorsAvailable
+                );
 
-              {offers.map(
-                function(offer) {
+                var today = isDoorToday(
+                  props.startDate,
+                  offer.dayNumber,
+                  props.openingTime,
+                  props.allDoorsAvailable
+                );
 
-                  var available =
-                    isDoorAvailable(
-                      props.startDate,
-                      offer.dayNumber,
-                      props.openingTime,
-                      props.allDoorsAvailable
-                    );
+                var past = isDoorPast(
+                  props.startDate,
+                  offer.dayNumber,
+                  props.openingTime,
+                  props.allDoorsAvailable,
+                  offers.length
+                );
 
-                  var today =
-                    isDoorToday(
-                      props.startDate,
-                      offer.dayNumber,
-                      props.openingTime,
-                      props.allDoorsAvailable
-                    );
-
-                  var past =
-                    isDoorPast(
-                      props.startDate,
-                      offer.dayNumber,
-                      props.openingTime,
-                      props.allDoorsAvailable,
-                      offers.length
-                    );
-
-                  return (
-                    <div
-                      key={offer.dayNumber}
-                      className={
-                        "calendar-door " +
-                        (available
-                          ? "available"
-                          : "locked") +
-                        (today
-                          ? " today"
-                          : "") +
-                        (past
-                          ? " past"
-                          : "")
-                      }
-                      style={{
-                        backgroundImage:
-                          "url('" +
-                          (
-                            props.doorlockedimage) +
-                          "')"
-                      }}
-                      data-day={offer.day}
-                      data-element-type="universal-advent-calendar"
-                      data-promotion-index={
-                        offer.dayNumber
-                      }
-                      onClick={
-                        !past
-                          ? function() {
-                              openDoor(
-                                offer.day,
-                                offer.dayNumber
-                              );
-                            }
-                          : undefined
-                      }
-                    >
-
-                      <div className="door-content">
-
-                        {!available && (
-                          <>
-                            <div className="door-number">
-                              {offer.dayNumber}
-                            </div>
-
-                            <div className="coming-soon">
-                              {getDoorOpeningLabel(
-                                props.startDate,
-                                offer.dayNumber,
-                                props.openingTime
-                              )}
-                            </div>
-                          </>
-                        )}
-
-                        {available && (
-                          <div className="door-opened">
-
-                            <div
-                              className="door-image"
-                              dangerouslySetInnerHTML={{
-                                __html:
-                                  (offer.mainImage
-                                    ? '<div class="door-mainImage"><img src="' +
-                                      offer.mainImage +
-                                      '" alt="" /></div>'
-                                    : '') +
-                                  (offer.worth
-                                    ? '<div class="worth">' +
-                                      offer.worth +
-                                      "</div>"
-                                    : "")
-                              }}
-                            />
-
-                            <div className="door-title">
-
-                              {offer.title && (
-                                <img
-                                  src={offer.title}
-                                  alt=""
-                                />
-                              )}
-
-                            </div>
-
-                            <div className="door-discount">
-                              {offer.discount}
-                            </div>
-
+                return (
+                  <div
+                    key={offer.dayNumber}
+                    className={
+                      "calendar-door " +
+                      (available
+                        ? "available"
+                        : "locked") +
+                      (today
+                        ? " today"
+                        : "") +
+                      (past
+                        ? " past"
+                        : "")
+                    }
+                    style={{
+                      backgroundImage:
+                        "url('" +
+                        (props.doorlockedimage || "") +
+                        "')"
+                    }}
+                    data-day={offer.day}
+                    data-element-type="universal-advent-calendar"
+                    data-promotion-index={
+                      offer.dayNumber
+                    }
+                    onClick={
+                      !past
+                        ? function() {
+                            openDoor(
+                              offer.day,
+                              offer.dayNumber
+                            );
+                          }
+                        : undefined
+                    }
+                  >
+                    <div className="door-content">
+                      {!available && (
+                        <>
+                          <div className="door-number">
+                            {offer.dayNumber}
                           </div>
-                        )}
 
-                      </div>
+                          <div className="coming-soon">
+                            {getDoorOpeningLabel(
+                              props.startDate,
+                              offer.dayNumber,
+                              props.openingTime
+                            )}
+                          </div>
+                        </>
+                      )}
 
+                      {available && (
+                        <div className="door-opened">
+                          <div
+                            className="door-image"
+                            dangerouslySetInnerHTML={{
+                              __html:
+                                (offer.mainImage
+                                  ? '<div class="door-mainImage"><img src="' +
+                                    offer.mainImage +
+                                    '" alt="" /></div>'
+                                  : "") +
+                                (offer.worth
+                                  ? '<div class="worth">' +
+                                    offer.worth +
+                                    "</div>"
+                                  : "")
+                            }}
+                          />
+
+                          <div className="door-title">
+                            {offer.title && (
+                              <img
+                                src={offer.title}
+                                alt=""
+                              />
+                            )}
+                          </div>
+
+                          <div className="door-discount">
+                            {offer.discount}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  );
-                }
-              )}
-
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="main-terms" style={{color: props.mainTermsColor}}>
-              {props.mainTermsLink && props.mainTermsLink.trim() !== " " ? (
-                <a href={props.mainTermsLink} target="_blank" style={{color: props.mainTermsColor}}>
+            <div className="main-terms" style={{ color: props.mainTermsColor }}>
+              {props.mainTermsLink && props.mainTermsLink.trim() !== "" ? (
+                <a href={props.mainTermsLink} target="_blank" rel="noopener noreferrer" style={{ color: props.mainTermsColor }}>
                   {props.mainTerms}
                 </a>
               ) : (
-                props.mainTerms && props.mainTerms.trim() !== " " && props.mainTerms
+                props.mainTerms && props.mainTerms.trim() !== "" && props.mainTerms
               )}
             </div>
 
@@ -2850,168 +2804,136 @@ export function AdventCalendar(props) {
                 </picture>
               </div>
             )}
-
           </div>
-
         </div>
-
       </div>
 
-      {showModal &&
-        selectedOffer && (
-
+      {showModal && selectedOffer && (
+        <div
+          id="offer-modal"
+          className="advent-modal show"
+          onClick={function(event) {
+            if (event.target === event.currentTarget) {
+              setShowModal(false);
+              setSelectedDoor(null);
+            }
+          }}
+        >
           <div
-            id="offer-modal"
-            className="advent-modal show"
-            onClick={function(event) {
-
-              if (
-                event.target ===
-                event.currentTarget
-              ) {
-
+            className="advent-modal-content"
+            style={modalStyle}
+          >
+            <button
+              className="modal-close"
+              onClick={function() {
                 setShowModal(false);
                 setSelectedDoor(null);
-
-              }
-            }}
-          >
+              }}
+            >
+              ×
+            </button>
 
             <div
-              className="advent-modal-content"
-              style={modalStyle}
+              className="inactive-offer"
+              style={{
+                display: selectedOffer.inactive ? "flex" : "none"
+              }}
             >
-
-              <button
-                className="modal-close"
-                onClick={function() {
-
-                  setShowModal(false);
-                  setSelectedDoor(null);
-
-                }}
-              >
-                ×
-              </button>
-
-              <div
-                  className="inactive-offer"
-                  style={{
-                    display: selectedOffer.inactive ? "flex" : "none"
-                  }}
-                >
-                  Sorry all today's gifts have been claimed
-                </div>
-
-              <div className="modal-body">
-
-                <div
-                  className="offer-image"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      (
-                        selectedOffer.modalImage ||
-                        selectedOffer.mainImage
-                      )
-                        ? '<img src="' +
-                          (
-                            selectedOffer.modalImage ||
-                            selectedOffer.mainImage
-                          ) +
-                          '" alt="" />'
-                        : "" +
-                          (
-                            selectedOffer.worth
-                              ? '<div class="worth">' +
-                                selectedOffer.worth +
-                                "</div>"
-                              : ""
-                          )
-                  }}
-                />
-
-                <h2 className="offer-day" style={{color: 'inherit'}}>
-
-                  Day{" "}
-
-                  {selectedOffer.dayNumber}
-
-                </h2>
-
-                <h3 className="offer-title">
-
-                  {selectedOffer.title && (
-                    <img
-                      src={selectedOffer.title}
-                      alt=""
-                    />
-                  )}
-
-                </h3>
-
-                <div className="offer-discount-box" style={modalBoxesStyle}>
-
-                  <div className="offer-discount" style={{color: 'inherit'}}>
-                    {selectedOffer.discount}
-                  </div>
-
-                  <div id="offer-description" style={{color: 'inherit'}}>
-                    {selectedOffer.description}
-                  </div>
-
-                  {selectedOffer.xavailable && (
-                    <div className="xavailable">
-                      {selectedOffer.xavailable}
-                    </div>
-                  )}
-
-                </div>
-
-                {selectedOffer.code && (
-
-                  <div className="offer-code-box" style={modalBoxesStyle}>
-
-                    <p style={{color: 'inherit'}}>
-                      Use code at checkout:
-                    </p>
-
-                    <div className="offer-code" style={{color: 'inherit'}}>
-                      {selectedOffer.code}
-                    </div>
-
-                  </div>
-
-                )}
-
-                <div className="modal-actions">
-
-                  <a
-                    href={
-                      selectedOffer.link
-                    }
-                    className="hero-button"
-                    style={ctaStyle}
-                  >
-                    {selectedOffer.linkText}
-                  </a>
-
-                </div>
-
-                <p
-                  className="offer-terms"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      selectedOffer.terms
-                  }}
-                />
-
-              </div>
-
+              {selectedOffer.inactiveText && selectedOffer.inactiveText.trim()
+                ? selectedOffer.inactiveText
+                : "Sorry, all of today's gifts have sold out."}
             </div>
 
-          </div>
+            <div className="modal-body">
+              <div
+                className="offer-image"
+                dangerouslySetInnerHTML={{
+                  __html:
+                    ((selectedOffer.modalImage || selectedOffer.mainImage)
+                      ? '<img src="' +
+                        (selectedOffer.modalImage || selectedOffer.mainImage) +
+                        '" alt="" />'
+                      : "") +
+                    (selectedOffer.worth
+                      ? '<div class="worth">' +
+                        selectedOffer.worth +
+                        "</div>"
+                      : "")
+                }}
+              />
 
-        )}
+              <h2 className="offer-day" style={{ color: "inherit" }}>
+                Day {selectedOffer.dayNumber}
+              </h2>
+
+              <h3 className="offer-title">
+                {selectedOffer.title && (
+                  <img
+                    src={selectedOffer.title}
+                    alt=""
+                  />
+                )}
+              </h3>
+
+              <div className="offer-discount-box" style={modalBoxesStyle}>
+                <div className="offer-discount" style={{ color: "inherit" }}>
+                  {selectedOffer.discount}
+                </div>
+
+                <div id="offer-description" style={{ color: "inherit" }}>
+                  {selectedOffer.description}
+                </div>
+
+                {selectedOffer.xavailable && (
+                  <div className="xavailable">
+                    {selectedOffer.xavailable}
+                  </div>
+                )}
+              </div>
+
+              {selectedOffer.code && (
+                <div className="offer-code-box" style={modalBoxesStyle}>
+                  <p style={{ color: "inherit" }}>
+                    Use code at checkout:
+                  </p>
+
+                  <div className="offer-code" style={{ color: "inherit" }}>
+                    {selectedOffer.code}
+                  </div>
+                </div>
+              )}
+
+              <div className="modal-actions">
+                <a
+                  href={selectedOffer.link}
+                  className="hero-button"
+                  style={ctaStyle}
+                >
+                  {selectedOffer.linkText}
+                </a>
+              </div>
+
+              <p
+                className="offer-terms"
+                dangerouslySetInnerHTML={{
+                  __html: selectedOffer.terms
+                }}
+              />
+
+              {shouldShowTermsLink && activeTermsLinkText && activeTermsLink && (
+                <a
+                  href={activeTermsLink}
+                  className="offer-terms-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {activeTermsLinkText}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div
         id="849enz"
@@ -3023,95 +2945,40 @@ export function AdventCalendar(props) {
           __html: cmsHTML
         }}
       />
-
     </div>
   );
 }
 
 AdventCalendar.propTypes = {
-
-  heading:
+  heading: PropTypes.string,
+  headingColor: PropTypes.string,
+  instructions: PropTypes.string,
+  instructionsColor: PropTypes.string,
+  headerImage: PropTypes.string,
+  headerImageMobile: PropTypes.string,
+  backgroundImage: PropTypes.string,
+  backgroundImageMobile: PropTypes.string,
+  footerImage: PropTypes.string,
+  footerImageMobile: PropTypes.string,
+  backgroundColor: PropTypes.string,
+  doorlockedimage: PropTypes.string,
+  modalBackgroundImage: PropTypes.string,
+  modalBackgroundColor: PropTypes.string,
+  modalTextColor: PropTypes.string,
+  modalBoxesBackgroundColor: PropTypes.string,
+  modalBorderColor: PropTypes.string,
+  modalBoxesTextColor: PropTypes.string,
+  ctaColor: PropTypes.string,
+  ctaBackgroundColor: PropTypes.string,
+  mainTerms: PropTypes.string,
+  mainTermsLink: PropTypes.string,
+  mainTermsColor: PropTypes.string,
+  startDate: PropTypes.oneOfType([
     PropTypes.string,
-  
-  headingColor:
-    PropTypes.string,
-
-  instructions:
-    PropTypes.string,
-
-  instructionsColor:
-    PropTypes.string,
-
-  headerImage:
-    PropTypes.string,
-
-  headerImageMobile:
-    PropTypes.string,
-
-  backgroundImage:
-    PropTypes.string,
-
-  backgroundImageMobile:
-    PropTypes.string,
-
-  footerImage:
-    PropTypes.string,
-
-  footerImageMobile:
-    PropTypes.string,
-
-  backgroundColor:
-    PropTypes.string,
-  
-  doorlockedimage:
-    PropTypes.string,
-
-  modalBackgroundImage:
-    PropTypes.string,
-
-  modalBackgroundColor:
-    PropTypes.string,
-
-  modalTextColor:
-    PropTypes.string,
-
-  modalBoxesBackgroundColor:
-    PropTypes.string,
-
-  modalBorderColor:
-    PropTypes.string,
-
-  modalBoxesTextColor:
-    PropTypes.string,
-
-  ctaColor:
-    PropTypes.string,
-
-  ctaBackgroundColor:
-    PropTypes.string,
-
-  mainTerms:
-    PropTypes.string,
-
-  mainTermsLink:
-    PropTypes.string,
-
-  mainTermsColor:
-    PropTypes.string,
-
-  startDate:
-    PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number,
-      PropTypes.instanceOf(Date)
-    ]),
-
-  openingTime:
-    PropTypes.string,
-
-  allDoorsAvailable:
-    PropTypes.bool,
-
-  offers:
-    PropTypes.array
+    PropTypes.number,
+    PropTypes.instanceOf(Date)
+  ]),
+  openingTime: PropTypes.string,
+  allDoorsAvailable: PropTypes.bool,
+  offers: PropTypes.array
 };
