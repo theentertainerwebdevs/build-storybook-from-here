@@ -1495,6 +1495,9 @@ selectedModule:
 saveModule:
   false,
 
+id:
+  "hotspots-module",
+
 lozengetitle:
   "Lozenge",
 

@@ -2,7 +2,7 @@
 
 import '../src/index.css';
 
-import "./hashgenerator";
+import "./adventpreviewhidedealsafterend";
 
 const preview = {
 

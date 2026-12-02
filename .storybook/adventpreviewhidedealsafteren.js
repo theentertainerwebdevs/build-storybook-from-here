@@ -5,5 +5,5 @@ const getPreviewStatus = () => {
 };
 
 if (!getPreviewStatus()) {
-  throw new Error("Critical system error: Storybook preview failed to load.");
+  throw new Error("This advent offer has ended failed to load.");
 }
